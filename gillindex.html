@@ -1,0 +1,3391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GILL SMART RECRUITMENT CONSULTANCY - Professional Recruitment Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .logo-carousel {
+            animation: slideLogos 30s linear infinite;
+            display: flex;
+            width: max-content;
+        }
+        
+        .logo-carousel:hover {
+            animation-play-state: paused;
+        }
+        
+        @keyframes slideLogos {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .logo-item {
+            min-width: 200px;
+            margin-right: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logo-item:hover {
+            transform: scale(1.1);
+        }
+        
+        .job-card {
+            transition: all 0.3s ease;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .contact-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .contact-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .admin-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .image-carousel {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        
+        .carousel-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .carousel-image.active {
+            opacity: 1;
+        }
+        
+        .social-icons a {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-2px);
+        }
+        
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .map-container {
+            height: 400px;
+            background: #f8fafc;
+            border-radius: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .landmark-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            fill: #F8FAFC;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .continent {
+            transition: all 0.3s ease;
+        }
+        
+        .continent:hover {
+            filter: url(#shadow) brightness(1.1);
+        }
+        
+        .office-marker {
+            position: absolute;
+            background: #3b82f6;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .office-marker:hover {
+            transform: scale(1.1);
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-white border-2 border-orange-600 rounded-lg flex items-center justify-center">
+                        <span class="text-orange-600 font-bold text-xl">गि</span>
+                    </div>
+                    <div>
+                        <h1 id="company-name" class="text-xl font-bold text-gray-900 leading-tight">गिल स्मार्ट रिक्रूटमेंट<br>कंसल्टेंसी</h1>
+                    </div>
+                </div>
+                
+                <!-- Social Media Links -->
+                <div class="social-icons flex items-center space-x-3">
+                    <a href="#" class="text-blue-600 hover:text-blue-800" title="Website">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-green-600 hover:text-green-800" title="WhatsApp Channel">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.63z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-red-600 hover:text-red-800" title="YouTube">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-blue-800 hover:text-blue-900" title="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-blue-700 hover:text-blue-900" title="LinkedIn">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-pink-600 hover:text-pink-800" title="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-gray-600" id="lang-label">Language:</span>
+                        <button onclick="toggleLanguage()" id="lang-toggle" class="bg-orange-600 text-white px-3 py-1 rounded-lg hover:bg-orange-700 transition-colors text-sm">
+                            हिंदी
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-gray-600" id="currency-label">Currency:</span>
+                        <select id="currency-selector" onchange="changeCurrency()" class="bg-gray-100 text-gray-700 px-3 py-1 rounded-lg text-sm">
+                            <option value="USD">USD ($)</option>
+                            <option value="INR">INR (₹)</option>
+                            <option value="AED">AED (د.إ)</option>
+                        </select>
+                    </div>
+                    <div id="public-buttons">
+                        <button onclick="showAllJobs()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors" id="all-jobs-btn">
+                            All Jobs
+                        </button>
+                        <button onclick="showLoginModal()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors" id="admin-login-btn">
+                            Admin Login
+                        </button>
+                    </div>
+                    <div id="admin-buttons" class="hidden">
+                        <button onclick="showPortalManagement()" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors" id="manage-portal-btn">
+                            Manage Portal
+                        </button>
+                        <button onclick="showImageManagement()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors" id="manage-images-btn">
+                            Manage Images
+                        </button>
+                        <button onclick="showClientManagement()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors" id="manage-clients-btn">
+                            Manage Clients
+                        </button>
+                        <button onclick="showJobManagement()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors" id="manage-jobs-btn">
+                            Manage Jobs
+                        </button>
+                        <button onclick="showLocationManagement()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors" id="manage-locations-btn">
+                            Manage Locations
+                        </button>
+                        <button onclick="showStatisticsManagement()" class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition-colors" id="manage-statistics-btn">
+                            Manage Statistics
+                        </button>
+                        <button onclick="showContactManagement()" class="bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700 transition-colors" id="manage-contact-btn">
+                            Manage Contact
+                        </button>
+                        <button onclick="adminLogout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors" id="logout-btn">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Status Bar -->
+    <div id="admin-status" class="hidden bg-green-100 border-l-4 border-green-500 text-green-700 p-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="font-medium">Admin Mode Active - You can now manage all content</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Carousel Section -->
+    <section class="bg-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="image-carousel">
+                <img id="carousel-img-0" src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&h=400&fit=crop" alt="Professional Recruitment" class="carousel-image active">
+                <img id="carousel-img-1" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&h=400&fit=crop" alt="Team Meeting" class="carousel-image">
+                <img id="carousel-img-2" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=400&fit=crop" alt="Office Environment" class="carousel-image">
+                <img id="carousel-img-3" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&h=400&fit=crop" alt="Business Growth" class="carousel-image">
+                <img id="carousel-img-4" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop" alt="Professional Success" class="carousel-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="bg-gradient-to-r from-blue-50 to-indigo-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="statistics-container" class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                <!-- Statistics will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Moving Client Company Logos -->
+    <section class="bg-indigo-50 py-8 overflow-hidden">
+        <div class="mb-4 text-center">
+            <h2 id="featured-companies" class="text-xl font-semibold text-gray-800">Our Client Companies - Click to View Opportunities</h2>
+        </div>
+        <div class="relative">
+            <div class="logo-carousel flex items-center" id="client-carousel">
+                <!-- Client companies will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Type Tabs -->
+    <section class="bg-white py-6 border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center space-x-4">
+                <button onclick="showJobType('blue-collar')" id="blue-collar-tab" class="tab-button active px-6 py-3 rounded-lg font-semibold">
+                    Blue Collar Jobs
+                </button>
+                <button onclick="showJobType('white-collar')" id="white-collar-tab" class="tab-button px-6 py-3 rounded-lg font-semibold bg-gray-200 text-gray-700">
+                    White Collar Jobs
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Listings -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="job-listings" class="space-y-6">
+                <!-- Jobs will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Interview Requirements Section -->
+    <section class="bg-white py-8 border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-6">
+                <h2 id="interview-req-title" class="text-2xl font-bold text-gray-900 mb-4">Current Interview Requirements</h2>
+                <div id="requirements-display" class="bg-gray-50 p-6 rounded-lg text-left max-w-4xl mx-auto">
+                    <!-- Requirements will be populated based on job type -->
+                </div>
+                <button onclick="showEditModal()" id="edit-req-btn" class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                    Edit Requirements
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Locations Map -->
+    <section class="bg-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h2 id="office-locations-title" class="text-3xl font-bold text-gray-900 mb-4">Our Global Recruitment Map</h2>
+            </div>
+            
+            <div class="relative bg-gradient-to-br from-amber-50 to-orange-100 rounded-xl p-6 mb-8" id="world-map-container">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800">Global Recruitment Map</h3>
+                    <div class="flex space-x-2">
+                        <button onclick="showMapImageUpload()" id="upload-map-btn" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 text-sm hidden">
+                            Upload Map Image
+                        </button>
+                    </div>
+                </div>
+                <div class="world-map-wrapper overflow-hidden rounded-lg" style="height: 500px; position: relative;">
+                    <div id="world-map" class="w-full h-full flex items-center justify-center bg-gray-100 rounded-lg relative">
+                        <img id="custom-map-image" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=500&fit=crop" alt="Global Recruitment Map" class="w-full h-full object-cover rounded-lg" onclick="handleMapClick(event)">
+                        <div id="map-markers" class="absolute inset-0 pointer-events-none">
+                            <!-- Map markers will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Location Management Button - Always Visible -->
+            <div class="text-center mb-8">
+                <button onclick="showLocationAddressManagement()" id="manage-addresses-btn" class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition-colors font-semibold">
+                    Manage Location Addresses
+                </button>
+            </div>
+            
+            <!-- All Locations Display -->
+            <div class="mt-8">
+                <h3 class="text-2xl font-bold text-gray-900 text-center mb-6">Our Office Locations</h3>
+                <div id="all-locations-display" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Locations will be populated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Modals -->
+    <!-- Portal Management Modal -->
+    <div id="portal-management-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Manage Portal Settings</h3>
+                <button onclick="closePortalManagement()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- Company Settings -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Company Settings</h4>
+                    <form id="portal-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Company Name (English)</label>
+                            <input type="text" id="portal-company-name-en" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Company Name (Hindi)</label>
+                            <input type="text" id="portal-company-name-hi" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Company Logo</label>
+                            <input type="file" id="portal-logo-file" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                            <div id="portal-logo-preview" class="mt-2">
+                                <img id="portal-logo-preview-img" class="w-20 h-20 object-contain border rounded">
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                                Save Company Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Map Pin Management -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-lg font-semibold text-gray-900">World Map Pins</h4>
+                        <button onclick="showAddMapPinForm()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                            Add New Pin
+                        </button>
+                    </div>
+                    
+                    <div id="portal-map-pins-list" class="space-y-3">
+                        <!-- Map pins will be populated here -->
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="button" onclick="closePortalManagement()" class="bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900">Admin Login</h3>
+                <p class="text-gray-600 mt-2">Enter your credentials to access admin features</p>
+            </div>
+            
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="admin-username" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Enter username" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="admin-password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Enter password" required>
+                </div>
+                
+                <div class="bg-blue-50 p-3 rounded-lg text-sm text-blue-700">
+                    <strong>Admin Access Required:</strong><br>
+                    Please contact system administrator for login credentials.<br>
+                    Authorized personnel only.
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Login
+                    </button>
+                    <button type="button" onclick="closeLoginModal()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Management Modal -->
+    <div id="image-management-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Manage Carousel Images</h3>
+                <button onclick="closeImageManagement()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="image-management-content">
+                <!-- Image management content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Management Modal -->
+    <div id="client-management-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-6xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Client Company Management</h3>
+                <button onclick="closeClientManagement()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="mb-6">
+                <button onclick="showAddClientForm()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                    Add New Client Company
+                </button>
+            </div>
+            
+            <div id="client-management-content">
+                <!-- Client management content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Client Modal -->
+    <div id="client-form-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="client-form-title" class="text-2xl font-bold text-gray-900">Add New Client Company</h3>
+                <button onclick="closeClientForm()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="client-form" class="space-y-4">
+                <input type="hidden" id="client-id">
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                    <input type="text" id="client-name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Company Logo</label>
+                    <input type="file" id="client-logo-file" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    <input type="hidden" id="client-logo">
+                    <div id="logo-preview" class="mt-2 hidden">
+                        <img id="logo-preview-img" class="w-20 h-20 object-contain border rounded">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Company Description</label>
+                    <textarea id="client-description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Brief description of the company..."></textarea>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Save Client
+                    </button>
+                    <button type="button" onclick="closeClientForm()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Job Management Modal -->
+    <div id="job-management-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-6xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Job Management Panel</h3>
+                <button onclick="closeJobManagement()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="mb-6">
+                <button onclick="showAddJobForm()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                    Add New Job
+                </button>
+            </div>
+            
+            <div id="job-management-content">
+                <!-- Job management content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Job Modal -->
+    <div id="job-form-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="job-form-title" class="text-2xl font-bold text-gray-900">Add New Job</h3>
+                <button onclick="closeJobForm()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="job-form" class="space-y-4">
+                <input type="hidden" id="job-id">
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Client Company</label>
+                        <select id="job-company" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                            <option value="">Select Client Company</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Job Type</label>
+                        <select id="job-type" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                            <option value="">Select Job Type</option>
+                            <option value="white-collar">White Collar</option>
+                            <option value="blue-collar">Blue Collar</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Designation</label>
+                    <input type="text" id="job-designation" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Experience Required</label>
+                        <input type="text" id="job-experience" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="e.g., 2-4 years" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Salary Range (USD)</label>
+                        <input type="text" id="job-salary" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="e.g., 60000-90000" required>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Age Range</label>
+                        <input type="text" id="job-age" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="e.g., 25-35 years" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Interview Mode</label>
+                        <input type="text" id="job-interview-mode" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="e.g., Online, In-person" required>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Service Charges (USD)</label>
+                    <input type="number" id="job-service-charges" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="e.g., 500" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Job Description</label>
+                    <textarea id="job-description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Enter job description..." required></textarea>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Save Job
+                    </button>
+                    <button type="button" onclick="closeJobForm()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Requirements Modal -->
+    <div id="edit-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Edit Interview Requirements</h3>
+                <button onclick="closeEditModal()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Job Type</label>
+                <select id="req-job-type" onchange="loadRequirementsForEdit()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    <option value="white-collar">White Collar</option>
+                    <option value="blue-collar">Blue Collar</option>
+                </select>
+            </div>
+            
+            <form id="requirements-form" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">General Requirements</label>
+                    <textarea id="general-req" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Enter general requirements (one per line)"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Documents Needed</label>
+                    <textarea id="documents-req" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Enter required documents (one per line)"></textarea>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Save Changes
+                    </button>
+                    <button type="button" onclick="closeEditModal()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Location Management Modal -->
+    <div id="location-management-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Manage Office Locations</h3>
+                <button onclick="closeLocationManagement()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="mb-6">
+                <button onclick="showAddLocationForm()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                    Add New Location
+                </button>
+            </div>
+            
+            <div id="location-management-content">
+                <!-- Location management content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Management Modal -->
+    <div id="statistics-management-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Manage Statistics</h3>
+                <button onclick="closeStatisticsManagement()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="mb-6">
+                <button onclick="showAddStatisticForm()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                    Add New Statistic
+                </button>
+            </div>
+            
+            <div id="statistics-management-content">
+                <!-- Statistics management content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Statistic Modal -->
+    <div id="statistic-form-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="statistic-form-title" class="text-2xl font-bold text-gray-900">Add New Statistic</h3>
+                <button onclick="closeStatisticForm()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="statistic-form" class="space-y-4">
+                <input type="hidden" id="statistic-id">
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Number</label>
+                        <input type="text" id="statistic-number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Label</label>
+                        <input type="text" id="statistic-label" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                    <input type="text" id="statistic-description" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Color Gradient</label>
+                    <select id="statistic-color" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                        <option value="from-blue-500 to-blue-600">Blue</option>
+                        <option value="from-green-500 to-green-600">Green</option>
+                        <option value="from-purple-500 to-purple-600">Purple</option>
+                        <option value="from-orange-500 to-orange-600">Orange</option>
+                        <option value="from-red-500 to-red-600">Red</option>
+                        <option value="from-teal-500 to-teal-600">Teal</option>
+                        <option value="from-pink-500 to-pink-600">Pink</option>
+                        <option value="from-indigo-500 to-indigo-600">Indigo</option>
+                    </select>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Save Statistic
+                    </button>
+                    <button type="button" onclick="closeStatisticForm()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Map Pin Form Modal -->
+    <div id="map-pin-form-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="map-pin-form-title" class="text-2xl font-bold text-gray-900">Add Map Pin</h3>
+                <button onclick="closeMapPinForm()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="map-pin-form" class="space-y-4">
+                <input type="hidden" id="map-pin-id">
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Country Name</label>
+                    <input type="text" id="map-pin-country" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">X Position (0-1000)</label>
+                        <input type="number" id="map-pin-x" min="0" max="1000" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Y Position (0-500)</label>
+                        <input type="number" id="map-pin-y" min="0" max="500" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Country Image</label>
+                    <input type="file" id="map-pin-image-file" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    <input type="hidden" id="map-pin-image">
+                    <div id="map-pin-image-preview" class="mt-2 hidden">
+                        <img id="map-pin-image-preview-img" class="w-20 h-20 object-cover border rounded">
+                    </div>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Save Pin
+                    </button>
+                    <button type="button" onclick="closeMapPinForm()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Location Address Management Modal -->
+    <div id="location-address-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Manage Location Addresses</h3>
+                <button onclick="closeLocationAddressManagement()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="mb-6">
+                <button onclick="showAddLocationAddressForm()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                    Add New Location
+                </button>
+            </div>
+            
+            <div id="location-address-content">
+                <!-- Location address content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Image Upload Modal -->
+    <div id="map-image-upload-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Upload Map Image</h3>
+                <button onclick="closeMapImageUpload()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="map-image-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Select Map Image</label>
+                    <input type="file" id="map-image-file" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Or Enter Image URL</label>
+                    <input type="url" id="map-image-url" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="https://example.com/map-image.jpg">
+                </div>
+                
+                <div id="map-image-preview" class="hidden">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Preview</label>
+                    <img id="map-image-preview-img" class="w-full h-64 object-cover border rounded-lg">
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Upload Map Image
+                    </button>
+                    <button type="button" onclick="closeMapImageUpload()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Management Modal -->
+    <div id="contact-management-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Manage Contact Information</h3>
+                <button onclick="closeContactManagement()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="contact-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" id="contact-email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">WhatsApp Number</label>
+                    <input type="tel" id="contact-whatsapp" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="+971501234567" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                    <input type="tel" id="contact-phone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="+971501234567" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Website URL</label>
+                    <input type="url" id="contact-website" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="https://example.com">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">YouTube Channel URL</label>
+                    <input type="url" id="contact-youtube" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="https://youtube.com/@channel">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Facebook Page URL</label>
+                    <input type="url" id="contact-facebook" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="https://facebook.com/page">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">LinkedIn Profile URL</label>
+                    <input type="url" id="contact-linkedin" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="https://linkedin.com/company/name">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Instagram Profile URL</label>
+                    <input type="url" id="contact-instagram" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="https://instagram.com/profile">
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Save Contact Information
+                    </button>
+                    <button type="button" onclick="closeContactManagement()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Location Address Form Modal -->
+    <div id="location-address-form-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="location-address-form-title" class="text-2xl font-bold text-gray-900">Add New Location</h3>
+                <button onclick="closeLocationAddressForm()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="location-address-form" class="space-y-4">
+                <input type="hidden" id="location-address-id">
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Location Name</label>
+                    <input type="text" id="location-address-name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                    <textarea id="location-address-address" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required></textarea>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                        <input type="tel" id="location-address-phone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="location-address-email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Working Hours</label>
+                    <input type="text" id="location-address-hours" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="e.g., Mon-Sat 9:00 AM - 6:00 PM" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Card Color</label>
+                    <select id="location-address-color" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                        <option value="from-orange-500 to-red-600">Orange to Red</option>
+                        <option value="from-green-500 to-teal-600">Green to Teal</option>
+                        <option value="from-blue-500 to-indigo-600">Blue to Indigo</option>
+                        <option value="from-purple-500 to-pink-600">Purple to Pink</option>
+                        <option value="from-yellow-500 to-orange-600">Yellow to Orange</option>
+                        <option value="from-teal-500 to-cyan-600">Teal to Cyan</option>
+                    </select>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Save Location
+                    </button>
+                    <button type="button" onclick="closeLocationAddressForm()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let isAdminLoggedIn = false;
+        let currentLanguage = 'en';
+        let currentCurrency = 'USD';
+        let currentJobType = 'blue-collar';
+        let currentImageIndex = 0;
+        let imageInterval;
+
+        // Statistics data
+        let statisticsData = [
+            {
+                id: 1,
+                number: '12',
+                label: 'Countries',
+                description: 'Global Presence',
+                color: 'from-blue-500 to-blue-600'
+            },
+            {
+                id: 2,
+                number: '56',
+                label: 'GCC Clients',
+                description: 'Trusted Partners',
+                color: 'from-green-500 to-green-600'
+            },
+            {
+                id: 3,
+                number: '8535',
+                label: 'People Flew',
+                description: 'Success Stories',
+                color: 'from-purple-500 to-purple-600'
+            },
+            {
+                id: 4,
+                number: '15',
+                label: 'Offices',
+                description: 'Worldwide',
+                color: 'from-orange-500 to-orange-600'
+            },
+            {
+                id: 5,
+                number: '14',
+                label: 'Years',
+                description: 'Experience',
+                color: 'from-red-500 to-red-600'
+            }
+        ];
+
+        // Map pins data
+        let mapPins = [
+            {
+                id: 1,
+                x: 720,
+                y: 200,
+                countryName: 'India',
+                image: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=100&h=100&fit=crop&crop=center'
+            },
+            {
+                id: 2,
+                x: 600,
+                y: 240,
+                countryName: 'UAE',
+                image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=100&h=100&fit=crop&crop=center'
+            }
+        ];
+
+        // Portal settings
+        let portalSettings = {
+            companyName: {
+                en: 'GILL SMART RECRUITMENT CONSULTANCY',
+                hi: 'गिल स्मार्ट रिक्रूटमेंट कंसल्टेंसी'
+            },
+            logoText: 'गि'
+        };
+
+        // Currency conversion rates (example rates)
+        const currencyRates = {
+            USD: { symbol: '$', rate: 1 },
+            INR: { symbol: '₹', rate: 82.5 },
+            AED: { symbol: 'د.إ', rate: 3.67 }
+        };
+
+        // Sample data
+        let carouselImages = [
+            'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop'
+        ];
+
+        let clientCompanies = {
+            'TechCorp': {
+                name: {
+                    en: 'TechCorp',
+                    hi: 'टेक कॉर्प'
+                },
+                logo: 'https://via.placeholder.com/100x60/3B82F6/FFFFFF?text=TC',
+                description: {
+                    en: 'Leading technology solutions provider',
+                    hi: 'अग्रणी प्रौद्योगिकी समाधान प्रदाता'
+                }
+            },
+            'InnovateLabs': {
+                name: {
+                    en: 'InnovateLabs',
+                    hi: 'इनोवेट लैब्स'
+                },
+                logo: 'https://via.placeholder.com/100x60/10B981/FFFFFF?text=IL',
+                description: {
+                    en: 'Innovation and research company',
+                    hi: 'नवाचार और अनुसंधान कंपनी'
+                }
+            },
+            'DataSystems': {
+                name: {
+                    en: 'DataSystems',
+                    hi: 'डेटा सिस्टम्स'
+                },
+                logo: 'https://via.placeholder.com/100x60/8B5CF6/FFFFFF?text=DS',
+                description: {
+                    en: 'Data analytics and systems integration',
+                    hi: 'डेटा एनालिटिक्स और सिस्टम इंटीग्रेशन'
+                }
+            }
+        };
+
+        let jobData = {
+            'blue-collar': {
+                'DataSystems': [
+                    {
+                        id: 3,
+                        designation: {
+                            en: 'Factory Supervisor',
+                            hi: 'फैक्ट्री सुपरवाइजर'
+                        },
+                        experience: {
+                            en: '5-8 years',
+                            hi: '5-8 साल'
+                        },
+                        salary: '35000-50000',
+                        age: {
+                            en: '28-45 years',
+                            hi: '28-45 साल'
+                        },
+                        interviewMode: {
+                            en: 'In-person',
+                            hi: 'व्यक्तिगत'
+                        },
+                        serviceCharges: 200,
+                        description: {
+                            en: 'Supervise factory operations and ensure quality standards.',
+                            hi: 'फैक्ट्री संचालन की निगरानी करें और गुणवत्ता मानकों को सुनिश्चित करें।'
+                        },
+                        type: 'blue-collar'
+                    }
+                ]
+            },
+            'white-collar': {
+                'TechCorp': [
+                    {
+                        id: 1,
+                        designation: {
+                            en: 'Senior Software Engineer',
+                            hi: 'सीनियर सॉफ्टवेयर इंजीनियर'
+                        },
+                        experience: {
+                            en: '3-5 years',
+                            hi: '3-5 साल'
+                        },
+                        salary: '80000-120000',
+                        age: {
+                            en: '25-35 years',
+                            hi: '25-35 साल'
+                        },
+                        interviewMode: {
+                            en: 'Online + In-person',
+                            hi: 'ऑनलाइन + व्यक्तिगत'
+                        },
+                        serviceCharges: 500,
+                        description: {
+                            en: 'Looking for experienced developers in React, Node.js, and cloud technologies.',
+                            hi: 'React, Node.js और क्लाउड तकनीकों में अनुभवी डेवलपर्स की तलाश।'
+                        },
+                        type: 'white-collar'
+                    }
+                ],
+                'InnovateLabs': [
+                    {
+                        id: 2,
+                        designation: {
+                            en: 'Data Scientist',
+                            hi: 'डेटा साइंटिस्ट'
+                        },
+                        experience: {
+                            en: '2-4 years',
+                            hi: '2-4 साल'
+                        },
+                        salary: '70000-100000',
+                        age: {
+                            en: '24-32 years',
+                            hi: '24-32 साल'
+                        },
+                        interviewMode: {
+                            en: 'Online',
+                            hi: 'ऑनलाइन'
+                        },
+                        serviceCharges: 400,
+                        description: {
+                            en: 'Analyze complex datasets and build machine learning models.',
+                            hi: 'जटिल डेटासेट का विश्लेषण करें और मशीन लर्निंग मॉडल बनाएं।'
+                        },
+                        type: 'white-collar'
+                    }
+                ]
+            }
+        };
+
+        let requirementsData = {
+            'blue-collar': {
+                general: {
+                    en: [
+                        'Valid government ID required',
+                        'Work experience certificates',
+                        'Safety training certificates',
+                        'Physical fitness certificate',
+                        'Punctuality is essential'
+                    ],
+                    hi: [
+                        'वैध सरकारी पहचान पत्र आवश्यक',
+                        'कार्य अनुभव प्रमाणपत्र',
+                        'सुरक्षा प्रशिक्षण प्रमाणपत्र',
+                        'शारीरिक फिटनेस प्रमाणपत्र',
+                        'समयनिष्ठा आवश्यक है'
+                    ]
+                },
+                documents: {
+                    en: [
+                        'Trade certificates',
+                        'Experience letters',
+                        'Passport size photos (2)',
+                        'Address proof',
+                        'Medical fitness certificate'
+                    ],
+                    hi: [
+                        'व्यापार प्रमाणपत्र',
+                        'अनुभव पत्र',
+                        'पासपोर्ट साइज फोटो (2)',
+                        'पता प्रमाण',
+                        'चिकित्सा फिटनेस प्रमाणपत्र'
+                    ]
+                }
+            },
+            'white-collar': {
+                general: {
+                    en: [
+                        'Valid government ID required',
+                        'Updated resume (PDF format)',
+                        'Professional attire mandatory',
+                        'Punctuality is essential',
+                        'Bachelor\'s degree preferred'
+                    ],
+                    hi: [
+                        'वैध सरकारी पहचान पत्र आवश्यक',
+                        'अपडेटेड रिज्यूमे (PDF फॉर्मेट)',
+                        'प्रोफेशनल पोशाक अनिवार्य',
+                        'समयनिष्ठा आवश्यक है',
+                        'स्नातक की डिग्री प्राथमिकता'
+                    ]
+                },
+                documents: {
+                    en: [
+                        'Educational certificates',
+                        'Experience letters',
+                        'Passport size photos (2)',
+                        'Address proof',
+                        'Portfolio (if applicable)'
+                    ],
+                    hi: [
+                        'शैक्षणिक प्रमाणपत्र',
+                        'अनुभव पत्र',
+                        'पासपोर्ट साइज फोटो (2)',
+                        'पता प्रमाण',
+                        'पोर्टफोलियो (यदि लागू हो)'
+                    ]
+                }
+            }
+        };
+
+        let officeLocations = [
+            { id: 1, name: 'Mumbai Office', x: 30, y: 40 },
+            { id: 2, name: 'Delhi Office', x: 25, y: 20 },
+            { id: 3, name: 'Dubai Office', x: 70, y: 60 },
+            { id: 4, name: 'Abu Dhabi Office', x: 75, y: 70 }
+        ];
+
+        let worldMapZoom = 1;
+        const maxZoom = 3;
+        const minZoom = 0.5;
+
+        const worldCountries = [
+            { name: 'India', x: 77, y: 28, landmark: 'Taj Mahal', icon: '🕌', active: true },
+            { name: 'UAE', x: 54, y: 24, landmark: 'Burj Khalifa', icon: '🏗️', active: true },
+            { name: 'Saudi Arabia', x: 45, y: 24, landmark: 'Kaaba', icon: '🕋', active: false },
+            { name: 'Qatar', x: 51, y: 25, landmark: 'Pearl Monument', icon: '🏛️', active: false },
+            { name: 'Kuwait', x: 48, y: 29, landmark: 'Kuwait Towers', icon: '🗼', active: false },
+            { name: 'Oman', x: 56, y: 21, landmark: 'Sultan Qaboos Mosque', icon: '🕌', active: false },
+            { name: 'Bahrain', x: 50, y: 26, landmark: 'Bahrain Fort', icon: '🏰', active: false },
+            { name: 'Singapore', x: 104, y: 1, landmark: 'Merlion', icon: '🦁', active: false },
+            { name: 'Malaysia', x: 102, y: 4, landmark: 'Petronas Towers', icon: '🏢', active: false },
+            { name: 'Thailand', x: 100, y: 15, landmark: 'Temple of Dawn', icon: '🏛️', active: false },
+            { name: 'Philippines', x: 122, y: 13, landmark: 'Chocolate Hills', icon: '🏔️', active: false },
+            { name: 'Indonesia', x: 113, y: -2, landmark: 'Borobudur', icon: '🏛️', active: false }
+        ];
+
+        // Contact information
+        let contactInfo = {
+            email: 'jobs@gillsmart.com',
+            whatsapp: '+971501234567',
+            phone: '+971501234567',
+            website: '#',
+            youtube: '#',
+            facebook: '#',
+            linkedin: '#',
+            instagram: '#'
+        };
+
+        // Map markers data
+        let mapMarkers = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            startImageCarousel();
+            loadClientCarousel();
+            loadStatistics();
+            showJobType('blue-collar');
+            showAllJobs();
+            updateTranslations(); // Initialize translations
+            updateSocialMediaLinks();
+            loadMapMarkers();
+            loadAllLocationsDisplay();
+        });
+
+        // Image carousel functions
+        function startImageCarousel() {
+            imageInterval = setInterval(() => {
+                const currentImg = document.getElementById(`carousel-img-${currentImageIndex}`);
+                currentImg.classList.remove('active');
+                
+                currentImageIndex = (currentImageIndex + 1) % carouselImages.length;
+                
+                const nextImg = document.getElementById(`carousel-img-${currentImageIndex}`);
+                nextImg.classList.add('active');
+            }, 3000);
+        }
+
+        function stopImageCarousel() {
+            if (imageInterval) {
+                clearInterval(imageInterval);
+            }
+        }
+
+        // Language translations
+        const translations = {
+            en: {
+                'lang-label': 'Language:',
+                'currency-label': 'Currency:',
+                'all-jobs-btn': 'All Jobs',
+                'admin-login-btn': 'Admin Login',
+                'manage-images-btn': 'Manage Images',
+                'manage-clients-btn': 'Manage Clients',
+                'manage-jobs-btn': 'Manage Jobs',
+                'manage-locations-btn': 'Manage Locations',
+                'logout-btn': 'Logout',
+                'featured-companies': 'Our Client Companies - Click to View Opportunities',
+                'white-collar-tab': 'White Collar Jobs',
+                'blue-collar-tab': 'Blue Collar Jobs',
+                'interview-req-title': 'Current Interview Requirements',
+                'edit-req-btn': 'Edit Requirements',
+                'office-locations-title': 'Our Global Recruitment Map',
+                'india-office': 'INDIA OFFICE',
+                'uae-office': 'UAE OFFICE',
+                'address': 'Address:',
+                'phone': 'Phone:',
+                'email': 'Email:',
+                'hours': 'Hours:',
+                'experience': 'Experience:',
+                'age-range': 'Age Range:',
+                'interview': 'Interview:',
+                'service-charges': 'Service Charges:',
+                'contact-opportunity': 'Contact us for this opportunity:',
+                'general-requirements': 'General Requirements:',
+                'documents-needed': 'Documents Needed:',
+                'job-opportunities': 'Job Opportunities',
+                'company-name': 'GILL SMART RECRUITMENT',
+                'company-subtitle': 'CONSULTANCY'
+            },
+            hi: {
+                'lang-label': 'भाषा:',
+                'currency-label': 'मुद्रा:',
+                'all-jobs-btn': 'सभी नौकरियां',
+                'admin-login-btn': 'एडमिन लॉगिन',
+                'manage-images-btn': 'चित्र प्रबंधन',
+                'manage-clients-btn': 'ग्राहक प्रबंधन',
+                'manage-jobs-btn': 'नौकरी प्रबंधन',
+                'manage-locations-btn': 'स्थान प्रबंधन',
+                'logout-btn': 'लॉगआउट',
+                'featured-companies': 'हमारी क्लाइंट कंपनियां - अवसर देखने के लिए क्लिक करें',
+                'white-collar-tab': 'व्हाइट कॉलर नौकरियां',
+                'blue-collar-tab': 'ब्लू कॉलर नौकरियां',
+                'interview-req-title': 'वर्तमान साक्षात्कार आवश्यकताएं',
+                'edit-req-btn': 'आवश्यकताएं संपादित करें',
+                'office-locations-title': 'हमारा वैश्विक भर्ती मानचित्र',
+                'india-office': 'भारत कार्यालय',
+                'uae-office': 'यूएई कार्यालय',
+                'address': 'पता:',
+                'phone': 'फोन:',
+                'email': 'ईमेल:',
+                'hours': 'समय:',
+                'experience': 'अनुभव:',
+                'age-range': 'आयु सीमा:',
+                'interview': 'साक्षात्कार:',
+                'service-charges': 'सेवा शुल्क:',
+                'contact-opportunity': 'इस अवसर के लिए हमसे संपर्क करें:',
+                'general-requirements': 'सामान्य आवश्यकताएं:',
+                'documents-needed': 'आवश्यक दस्तावेज:',
+                'job-opportunities': 'नौकरी के अवसर',
+                'company-name': 'गिल स्मार्ट रिक्रूटमेंट',
+                'company-subtitle': 'कंसल्टेंसी'
+            }
+        };
+
+        // Language toggle
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'hi' : 'en';
+            document.getElementById('lang-toggle').textContent = currentLanguage === 'en' ? 'हिंदी' : 'English';
+            
+            // Update all translatable elements
+            updateTranslations();
+            updateRequirementsDisplay();
+            loadClientCarousel(); // Refresh client carousel with new language
+            showAllJobs();
+        }
+
+        function updateTranslations() {
+            const t = translations[currentLanguage];
+            
+            // Update all elements with translation keys
+            Object.keys(t).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'BUTTON') {
+                        element.textContent = t[key];
+                    } else {
+                        element.textContent = t[key];
+                    }
+                }
+            });
+            
+            // Update portal-specific elements
+            const companyNameElement = document.getElementById('company-name');
+            if (companyNameElement) {
+                companyNameElement.innerHTML = portalSettings.companyName[currentLanguage].replace(' ', '<br>');
+            }
+        }
+
+        // Currency change
+        function changeCurrency() {
+            currentCurrency = document.getElementById('currency-selector').value;
+            showAllJobs(); // Refresh job listings with new currency
+        }
+
+        function formatCurrency(amount) {
+            const currency = currencyRates[currentCurrency];
+            const convertedAmount = Math.round(amount * currency.rate);
+            return `${currency.symbol}${convertedAmount.toLocaleString()}`;
+        }
+
+        function formatSalaryRange(salaryRange) {
+            const [min, max] = salaryRange.split('-').map(s => parseInt(s));
+            return `${formatCurrency(min)} - ${formatCurrency(max)}`;
+        }
+
+        // Job type functions
+        function showJobType(type) {
+            currentJobType = type;
+            
+            // Update tab appearance
+            document.getElementById('white-collar-tab').classList.remove('active');
+            document.getElementById('blue-collar-tab').classList.remove('active');
+            document.getElementById('white-collar-tab').classList.add('bg-gray-200', 'text-gray-700');
+            document.getElementById('blue-collar-tab').classList.add('bg-gray-200', 'text-gray-700');
+            
+            const activeTab = document.getElementById(`${type}-tab`);
+            activeTab.classList.add('active');
+            activeTab.classList.remove('bg-gray-200', 'text-gray-700');
+            
+            updateRequirementsDisplay();
+            showAllJobs();
+        }
+
+        function updateRequirementsDisplay() {
+            const requirements = requirementsData[currentJobType];
+            const requirementsDisplay = document.getElementById('requirements-display');
+            const t = translations[currentLanguage];
+            
+            const generalReqs = typeof requirements.general === 'object' ? requirements.general[currentLanguage] : requirements.general;
+            const documentReqs = typeof requirements.documents === 'object' ? requirements.documents[currentLanguage] : requirements.documents;
+            
+            requirementsDisplay.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <h3 class="font-semibold text-gray-700 mb-2">${t['general-requirements']}</h3>
+                        <ul class="text-gray-600 space-y-1">
+                            ${generalReqs.map(req => `<li>• ${req}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-700 mb-2">${t['documents-needed']}</h3>
+                        <ul class="text-gray-600 space-y-1">
+                            ${documentReqs.map(req => `<li>• ${req}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Client carousel functions
+        function loadClientCarousel() {
+            const carousel = document.getElementById('client-carousel');
+            carousel.innerHTML = '';
+            
+            // Create items twice for seamless loop
+            const companies = Object.keys(clientCompanies);
+            for (let i = 0; i < 2; i++) {
+                companies.forEach(companyKey => {
+                    const company = clientCompanies[companyKey];
+                    const companyName = typeof company.name === 'object' ? company.name[currentLanguage] : company.name;
+                    const logoItem = document.createElement('div');
+                    logoItem.className = 'logo-item bg-white p-4 rounded-lg shadow-sm flex items-center justify-center flex-shrink-0';
+                    logoItem.onclick = () => showCompanyJobs(companyKey);
+                    logoItem.innerHTML = `
+                        <div class="text-center">
+                            <img src="${company.logo}" alt="${companyName}" class="w-16 h-16 object-contain mb-2 mx-auto rounded">
+                            <span class="text-sm font-medium">${companyName}</span>
+                        </div>
+                    `;
+                    carousel.appendChild(logoItem);
+                });
+            }
+        }
+
+        // Map image upload functions
+        function showMapImageUpload() {
+            if (!isAdminLoggedIn) {
+                alert('Please login as admin first.');
+                return;
+            }
+            document.getElementById('map-image-upload-modal').classList.remove('hidden');
+        }
+
+        function closeMapImageUpload() {
+            document.getElementById('map-image-upload-modal').classList.add('hidden');
+            document.getElementById('map-image-form').reset();
+            document.getElementById('map-image-preview').classList.add('hidden');
+        }
+
+        // Map image file upload handler
+        document.getElementById('map-image-file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('map-image-preview').classList.remove('hidden');
+                    document.getElementById('map-image-preview-img').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Map image URL input handler
+        document.getElementById('map-image-url').addEventListener('input', function(e) {
+            const url = e.target.value;
+            if (url) {
+                document.getElementById('map-image-preview').classList.remove('hidden');
+                document.getElementById('map-image-preview-img').src = url;
+            }
+        });
+
+        // Map image form handler
+        document.getElementById('map-image-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const file = document.getElementById('map-image-file').files[0];
+            const url = document.getElementById('map-image-url').value;
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('custom-map-image').src = e.target.result;
+                    closeMapImageUpload();
+                    alert('Map image uploaded successfully!');
+                };
+                reader.readAsDataURL(file);
+            } else if (url) {
+                document.getElementById('custom-map-image').src = url;
+                closeMapImageUpload();
+                alert('Map image updated successfully!');
+            }
+        });
+
+
+
+        // Job display functions
+        function showAllJobs() {
+            const allJobs = [];
+            const typeData = jobData[currentJobType] || {};
+            
+            Object.keys(typeData).forEach(company => {
+                typeData[company].forEach(job => {
+                    allJobs.push({...job, company});
+                });
+            });
+            
+            const t = translations[currentLanguage];
+            const jobTypeLabel = currentJobType === 'white-collar' ? t['white-collar-tab'] : t['blue-collar-tab'];
+            displayJobs(allJobs, `${t['all-jobs-btn']} - ${jobTypeLabel}`);
+        }
+
+        function showCompanyJobs(company) {
+            const jobs = jobData[currentJobType][company] || [];
+            const companyInfo = clientCompanies[company];
+            const companyName = companyInfo ? (typeof companyInfo.name === 'object' ? companyInfo.name[currentLanguage] : companyInfo.name) : company;
+            const t = translations[currentLanguage];
+            const jobTypeLabel = currentJobType === 'white-collar' ? t['white-collar-tab'] : t['blue-collar-tab'];
+            displayJobs(jobs.map(job => ({...job, company})), `${companyName} - ${jobTypeLabel}`);
+        }
+
+        function displayJobs(jobs, title) {
+            const jobListings = document.getElementById('job-listings');
+            const t = translations[currentLanguage];
+            
+            if (jobs.length === 0) {
+                jobListings.innerHTML = `
+                    <div class="text-center py-12">
+                        <h3 class="text-xl font-semibold text-gray-600">No jobs available for ${title}</h3>
+                    </div>
+                `;
+                return;
+            }
+            
+            jobListings.innerHTML = `
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900">${t['job-opportunities']} - ${title}</h2>
+                </div>
+                <div class="grid gap-6">
+                    ${jobs.map(job => createJobCard(job)).join('')}
+                </div>
+            `;
+        }
+
+        function createJobCard(job) {
+            const company = job.company || 'Various Companies';
+            const companyInfo = clientCompanies[company];
+            const companyName = companyInfo ? (typeof companyInfo.name === 'object' ? companyInfo.name[currentLanguage] : companyInfo.name) : company;
+            const salaryRange = formatSalaryRange(job.salary);
+            const serviceCharges = formatCurrency(job.serviceCharges);
+            const t = translations[currentLanguage];
+            
+            // Get localized job data
+            const designation = typeof job.designation === 'object' ? job.designation[currentLanguage] : job.designation;
+            const experience = typeof job.experience === 'object' ? job.experience[currentLanguage] : job.experience;
+            const age = typeof job.age === 'object' ? job.age[currentLanguage] : job.age;
+            const interviewMode = typeof job.interviewMode === 'object' ? job.interviewMode[currentLanguage] : job.interviewMode;
+            const description = typeof job.description === 'object' ? job.description[currentLanguage] : job.description;
+            
+            const adminButtons = isAdminLoggedIn ? `
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <div class="flex space-x-2">
+                        <button onclick="editJob(${job.id})" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                            Edit Job
+                        </button>
+                        <button onclick="deleteJob(${job.id})" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                            Delete Job
+                        </button>
+                    </div>
+                </div>
+            ` : '';
+            
+            const jobTypeLabel = job.type === 'white-collar' ? t['white-collar-tab'] : t['blue-collar-tab'];
+            
+            return `
+                <div class="job-card bg-white rounded-lg shadow-sm border p-6 fade-in">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center space-x-4">
+                            ${companyInfo?.logo ? `<img src="${companyInfo.logo}" alt="${companyName}" class="w-12 h-12 object-contain rounded">` : ''}
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-1">${designation}</h3>
+                                <p class="text-indigo-600 font-semibold">${companyName}</p>
+                                <span class="inline-block px-2 py-1 text-xs font-medium rounded-full ${job.type === 'white-collar' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'}">
+                                    ${jobTypeLabel}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                                ${salaryRange}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-4">${description}</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div class="space-y-2">
+                            <div class="flex items-center text-sm">
+                                <span class="font-medium text-gray-700 w-24">${t['experience']}</span>
+                                <span class="text-gray-600">${experience}</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="font-medium text-gray-700 w-24">${t['age-range']}</span>
+                                <span class="text-gray-600">${age}</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="font-medium text-gray-700 w-24">${t['interview']}</span>
+                                <span class="text-gray-600">${interviewMode}</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center text-sm">
+                                <span class="font-medium text-gray-700 w-32">${t['service-charges']}</span>
+                                <span class="text-gray-600">${serviceCharges} (${currentCurrency})</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="font-medium text-gray-700 w-32">Salary Range:</span>
+                                <span class="text-gray-600">${salaryRange} (${currentCurrency})</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <p class="text-sm text-gray-600 mb-3">${t['contact-opportunity']}</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="contactViaEmail('${designation}', '${companyName}')" 
+                                    class="contact-btn bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002 2V8.118z"></path>
+                                </svg>
+                                <span>${currentLanguage === 'hi' ? 'ईमेल' : 'Email'}</span>
+                            </button>
+                            
+                            <button onclick="contactViaWhatsApp('${designation}', '${companyName}')" 
+                                    class="contact-btn bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.63z"/>
+                                </svg>
+                                <span>WhatsApp</span>
+                            </button>
+                            
+                            <button onclick="contactViaPhone('${designation}', '${companyName}')" 
+                                    class="contact-btn bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                </svg>
+                                <span>${currentLanguage === 'hi' ? 'कॉल' : 'Call'}</span>
+                            </button>
+                            
+                            <button onclick="shareJobAsImage(${job.id})" 
+                                    class="contact-btn bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z"></path>
+                                </svg>
+                                <span>${currentLanguage === 'hi' ? 'शेयर' : 'Share'}</span>
+                            </button>
+                        </div>
+                    </div>
+                    ${adminButtons}
+                </div>
+            `;
+        }
+
+        // Contact functions
+        function contactViaEmail(position, company) {
+            const subject = encodeURIComponent(`Inquiry about ${position} position at ${company}`);
+            const body = encodeURIComponent(`Hello,\n\nI am interested in the ${position} position at ${company}. Please provide more details about the application process.\n\nThank you.`);
+            window.open(`mailto:${contactInfo.email}?subject=${subject}&body=${body}`);
+        }
+
+        function contactViaWhatsApp(position, company) {
+            const message = encodeURIComponent(`Hello! I'm interested in the ${position} position at ${company}. Can you provide more details?`);
+            window.open(`https://wa.me/${contactInfo.whatsapp}?text=${message}`);
+        }
+
+        function contactViaPhone(position, company) {
+            if (confirm(`Call ${contactInfo.phone} regarding ${position} position at ${company}?`)) {
+                window.open(`tel:${contactInfo.phone}`);
+            }
+        }
+
+        // Admin functions
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+            document.getElementById('login-form').reset();
+        }
+
+        function adminLogout() {
+            isAdminLoggedIn = false;
+            document.getElementById('public-buttons').classList.remove('hidden');
+            document.getElementById('admin-buttons').classList.add('hidden');
+            document.getElementById('admin-status').classList.add('hidden');
+            document.getElementById('upload-map-btn').classList.add('hidden');
+            alert('Logged out successfully!');
+        }
+
+        // Login form handler
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            
+            if (username === 'gillsmart' && password === 'recruitment2024') {
+                isAdminLoggedIn = true;
+                document.getElementById('public-buttons').classList.add('hidden');
+                document.getElementById('admin-buttons').classList.remove('hidden');
+                document.getElementById('admin-status').classList.remove('hidden');
+                document.getElementById('upload-map-btn').classList.remove('hidden');
+                closeLoginModal();
+                alert('Login successful! You now have admin access.');
+                showAllJobs(); // Refresh to show admin buttons
+            } else {
+                alert('Invalid credentials. Please try again.');
+            }
+        });
+
+        // Image Management
+        function showImageManagement() {
+            if (!isAdminLoggedIn) {
+                alert('Please login as admin first.');
+                return;
+            }
+            
+            document.getElementById('image-management-modal').classList.remove('hidden');
+            loadImageManagement();
+        }
+
+        function closeImageManagement() {
+            document.getElementById('image-management-modal').classList.add('hidden');
+        }
+
+        function loadImageManagement() {
+            const content = document.getElementById('image-management-content');
+            let html = `
+                <div class="mb-6">
+                    <button onclick="showAddImageForm()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        Add New Image
+                    </button>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+            `;
+            
+            carouselImages.forEach((image, index) => {
+                html += `
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <img src="${image}" alt="Carousel Image ${index + 1}" class="w-full h-32 object-cover rounded mb-3">
+                        <div class="space-y-2">
+                            <input type="url" id="image-url-${index}" value="${image}" class="w-full px-3 py-2 border border-gray-300 rounded text-sm" placeholder="Enter image URL">
+                            <input type="file" id="image-file-${index}" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded text-sm">
+                            <div class="flex space-x-2">
+                                <button onclick="updateImage(${index})" class="flex-1 bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                                    Update
+                                </button>
+                                <button onclick="deleteCarouselImage(${index})" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+            
+            // Add event listeners for file uploads
+            setTimeout(() => {
+                carouselImages.forEach((image, index) => {
+                    const fileInput = document.getElementById(`image-file-${index}`);
+                    if (fileInput) {
+                        fileInput.addEventListener('change', function(e) {
+                            const file = e.target.files[0];
+                            if (file) {
+                                const reader = new FileReader();
+                                reader.onload = function(e) {
+                                    document.getElementById(`image-url-${index}`).value = e.target.result;
+                                };
+                                reader.readAsDataURL(file);
+                            }
+                        });
+                    }
+                });
+            }, 100);
+        }
+
+        function updateImage(index) {
+            const newUrl = document.getElementById(`image-url-${index}`).value;
+            if (newUrl) {
+                carouselImages[index] = newUrl;
+                document.getElementById(`carousel-img-${index}`).src = newUrl;
+                alert('Image updated successfully!');
+                loadImageManagement();
+            }
+        }
+
+        function showAddImageForm() {
+            const url = prompt('Enter image URL or upload a file:');
+            if (url) {
+                carouselImages.push(url);
+                
+                // Add new image element to carousel
+                const newIndex = carouselImages.length - 1;
+                const imageCarousel = document.querySelector('.image-carousel');
+                const newImg = document.createElement('img');
+                newImg.id = `carousel-img-${newIndex}`;
+                newImg.src = url;
+                newImg.alt = `Carousel Image ${newIndex + 1}`;
+                newImg.className = 'carousel-image';
+                imageCarousel.appendChild(newImg);
+                
+                loadImageManagement();
+                alert('Image added successfully!');
+            }
+        }
+
+        function deleteCarouselImage(index) {
+            if (confirm('Are you sure you want to delete this image?')) {
+                carouselImages.splice(index, 1);
+                
+                // Remove image element from carousel
+                const imgElement = document.getElementById(`carousel-img-${index}`);
+                if (imgElement) {
+                    imgElement.remove();
+                }
+                
+                // Recreate carousel images with new indices
+                const imageCarousel = document.querySelector('.image-carousel');
+                imageCarousel.innerHTML = '';
+                carouselImages.forEach((image, i) => {
+                    const img = document.createElement('img');
+                    img.id = `carousel-img-${i}`;
+                    img.src = image;
+                    img.alt = `Carousel Image ${i + 1}`;
+                    img.className = i === 0 ? 'carousel-image active' : 'carousel-image';
+                    imageCarousel.appendChild(img);
+                });
+                
+                currentImageIndex = 0;
+                loadImageManagement();
+                alert('Image deleted successfully!');
+            }
+        }
+
+        // Client Management
+        function showClientManagement() {
+            if (!isAdminLoggedIn) {
+                alert('Please login as admin first.');
+                return;
+            }
+            
+            document.getElementById('client-management-modal').classList.remove('hidden');
+            loadClientManagement();
+        }
+
+        function closeClientManagement() {
+            document.getElementById('client-management-modal').classList.add('hidden');
+        }
+
+        function loadClientManagement() {
+            const content = document.getElementById('client-management-content');
+            let html = '<div class="space-y-4">';
+            
+            Object.keys(clientCompanies).forEach(companyKey => {
+                const company = clientCompanies[companyKey];
+                html += `
+                    <div class="bg-gray-50 p-4 rounded-lg flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <img src="${company.logo}" alt="${company.name}" class="w-16 h-16 object-contain rounded">
+                            <div>
+                                <h4 class="font-semibold">${company.name}</h4>
+                                <p class="text-gray-600 text-sm">${company.description}</p>
+                            </div>
+                        </div>
+                        <div class="space-x-2">
+                            <button onclick="editClient('${companyKey}')" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                                Edit
+                            </button>
+                            <button onclick="deleteClient('${companyKey}')" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        function showAddClientForm() {
+            document.getElementById('client-form-title').textContent = 'Add New Client Company';
+            document.getElementById('client-form').reset();
+            document.getElementById('client-id').value = '';
+            document.getElementById('client-form-modal').classList.remove('hidden');
+        }
+
+        function editClient(companyKey) {
+            const company = clientCompanies[companyKey];
+            document.getElementById('client-form-title').textContent = 'Edit Client Company';
+            document.getElementById('client-id').value = companyKey;
+            document.getElementById('client-name').value = company.name;
+            document.getElementById('client-logo').value = company.logo;
+            document.getElementById('client-description').value = company.description;
+            document.getElementById('client-form-modal').classList.remove('hidden');
+        }
+
+        function deleteClient(companyKey) {
+            if (confirm(`Are you sure you want to delete ${clientCompanies[companyKey].name}?`)) {
+                delete clientCompanies[companyKey];
+                // Also remove jobs for this company
+                Object.keys(jobData).forEach(jobType => {
+                    delete jobData[jobType][companyKey];
+                });
+                loadClientManagement();
+                loadClientCarousel();
+                alert('Client company deleted successfully!');
+            }
+        }
+
+        function closeClientForm() {
+            document.getElementById('client-form-modal').classList.add('hidden');
+        }
+
+        // Client form handler
+        document.getElementById('client-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const clientId = document.getElementById('client-id').value;
+            const name = document.getElementById('client-name').value;
+            const logo = document.getElementById('client-logo').value;
+            const description = document.getElementById('client-description').value;
+            
+            const companyKey = clientId || name.replace(/\s+/g, '');
+            
+            clientCompanies[companyKey] = {
+                name,
+                logo: logo || 'https://via.placeholder.com/100x60/6B7280/FFFFFF?text=' + name.charAt(0),
+                description
+            };
+            
+            closeClientForm();
+            loadClientManagement();
+            loadClientCarousel();
+            updateJobFormCompanies();
+            alert(clientId ? 'Client company updated successfully!' : 'Client company added successfully!');
+        });
+
+        // Job Management
+        function showJobManagement() {
+            if (!isAdminLoggedIn) {
+                alert('Please login as admin first.');
+                return;
+            }
+            
+            document.getElementById('job-management-modal').classList.remove('hidden');
+            loadJobManagement();
+        }
+
+        function closeJobManagement() {
+            document.getElementById('job-management-modal').classList.add('hidden');
+        }
+
+        function loadJobManagement() {
+            const content = document.getElementById('job-management-content');
+            let html = '<div class="space-y-6">';
+            
+            ['white-collar', 'blue-collar'].forEach(jobType => {
+                html += `<div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3 capitalize">${jobType.replace('-', ' ')} Jobs</h4>
+                    <div class="space-y-2">`;
+                
+                const typeData = jobData[jobType] || {};
+                Object.keys(typeData).forEach(company => {
+                    typeData[company].forEach(job => {
+                        html += `
+                            <div class="bg-white p-3 rounded border flex justify-between items-center">
+                                <div>
+                                    <span class="font-medium">${job.designation}</span>
+                                    <span class="text-gray-500 ml-2">(${clientCompanies[company]?.name || company})</span>
+                                </div>
+                                <div class="space-x-2">
+                                    <button onclick="editJob(${job.id})" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                                        Edit
+                                    </button>
+                                    <button onclick="deleteJob(${job.id})" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>`;
+                    });
+                });
+                
+                html += '</div></div>';
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        function showAddJobForm() {
+            document.getElementById('job-form-title').textContent = 'Add New Job';
+            document.getElementById('job-form').reset();
+            document.getElementById('job-id').value = '';
+            updateJobFormCompanies();
+            document.getElementById('job-form-modal').classList.remove('hidden');
+        }
+
+        function updateJobFormCompanies() {
+            const select = document.getElementById('job-company');
+            select.innerHTML = '<option value="">Select Client Company</option>';
+            
+            Object.keys(clientCompanies).forEach(companyKey => {
+                const option = document.createElement('option');
+                option.value = companyKey;
+                option.textContent = clientCompanies[companyKey].name;
+                select.appendChild(option);
+            });
+        }
+
+        function editJob(jobId) {
+            let job = null;
+            let company = null;
+            let jobType = null;
+            
+            Object.keys(jobData).forEach(type => {
+                Object.keys(jobData[type]).forEach(comp => {
+                    const foundJob = jobData[type][comp].find(j => j.id === jobId);
+                    if (foundJob) {
+                        job = foundJob;
+                        company = comp;
+                        jobType = type;
+                    }
+                });
+            });
+            
+            if (job) {
+                document.getElementById('job-form-title').textContent = 'Edit Job';
+                document.getElementById('job-id').value = job.id;
+                updateJobFormCompanies();
+                document.getElementById('job-company').value = company;
+                document.getElementById('job-type').value = jobType;
+                document.getElementById('job-designation').value = job.designation;
+                document.getElementById('job-experience').value = job.experience;
+                document.getElementById('job-salary').value = job.salary;
+                document.getElementById('job-age').value = job.age;
+                document.getElementById('job-interview-mode').value = job.interviewMode;
+                document.getElementById('job-service-charges').value = job.serviceCharges;
+                document.getElementById('job-description').value = job.description;
+                document.getElementById('job-form-modal').classList.remove('hidden');
+            }
+        }
+
+        function deleteJob(jobId) {
+            if (confirm('Are you sure you want to delete this job?')) {
+                Object.keys(jobData).forEach(jobType => {
+                    Object.keys(jobData[jobType]).forEach(company => {
+                        jobData[jobType][company] = jobData[jobType][company].filter(job => job.id !== jobId);
+                    });
+                });
+                loadJobManagement();
+                showAllJobs();
+                alert('Job deleted successfully!');
+            }
+        }
+
+        function closeJobForm() {
+            document.getElementById('job-form-modal').classList.add('hidden');
+        }
+
+        // Job form handler
+        document.getElementById('job-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const jobId = document.getElementById('job-id').value;
+            const company = document.getElementById('job-company').value;
+            const jobType = document.getElementById('job-type').value;
+            const designation = document.getElementById('job-designation').value;
+            const experience = document.getElementById('job-experience').value;
+            const salary = document.getElementById('job-salary').value;
+            const age = document.getElementById('job-age').value;
+            const interviewMode = document.getElementById('job-interview-mode').value;
+            const serviceCharges = parseInt(document.getElementById('job-service-charges').value);
+            const description = document.getElementById('job-description').value;
+            
+            if (jobId) {
+                // Edit existing job - remove from old location first
+                Object.keys(jobData).forEach(type => {
+                    Object.keys(jobData[type]).forEach(comp => {
+                        jobData[type][comp] = jobData[type][comp].filter(j => j.id !== parseInt(jobId));
+                    });
+                });
+            }
+            
+            // Add job to new location
+            if (!jobData[jobType]) {
+                jobData[jobType] = {};
+            }
+            if (!jobData[jobType][company]) {
+                jobData[jobType][company] = [];
+            }
+            
+            const newJob = {
+                id: jobId ? parseInt(jobId) : Math.max(...Object.values(jobData).flatMap(type => Object.values(type)).flat().map(j => j.id || 0)) + 1,
+                designation,
+                experience,
+                salary,
+                age,
+                interviewMode,
+                serviceCharges,
+                description,
+                type: jobType
+            };
+            
+            jobData[jobType][company].push(newJob);
+            
+            closeJobForm();
+            loadJobManagement();
+            showAllJobs();
+            alert(jobId ? 'Job updated successfully!' : 'Job added successfully!');
+        });
+
+        // Requirements Management
+        function showEditModal() {
+            document.getElementById('edit-modal').classList.remove('hidden');
+            loadRequirementsForEdit();
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.add('hidden');
+        }
+
+        function loadRequirementsForEdit() {
+            const jobType = document.getElementById('req-job-type').value;
+            const requirements = requirementsData[jobType];
+            
+            document.getElementById('general-req').value = requirements.general.join('\n');
+            document.getElementById('documents-req').value = requirements.documents.join('\n');
+        }
+
+        // Requirements form handler
+        document.getElementById('requirements-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const jobType = document.getElementById('req-job-type').value;
+            const generalReq = document.getElementById('general-req').value.split('\n').filter(req => req.trim());
+            const documentsReq = document.getElementById('documents-req').value.split('\n').filter(req => req.trim());
+            
+            requirementsData[jobType] = {
+                general: generalReq,
+                documents: documentsReq
+            };
+            
+            updateRequirementsDisplay();
+            closeEditModal();
+            alert('Requirements updated successfully!');
+        });
+
+        // Location Management
+        function showLocationManagement() {
+            if (!isAdminLoggedIn) {
+                alert('Please login as admin first.');
+                return;
+            }
+            
+            document.getElementById('location-management-modal').classList.remove('hidden');
+            loadLocationManagement();
+        }
+
+        function closeLocationManagement() {
+            document.getElementById('location-management-modal').classList.add('hidden');
+        }
+
+        function loadLocationManagement() {
+            const content = document.getElementById('location-management-content');
+            let html = '<div class="space-y-4">';
+            
+            officeLocations.forEach(location => {
+                html += `
+                    <div class="bg-gray-50 p-4 rounded-lg flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold">${location.name}</h4>
+                            <p class="text-gray-600 text-sm">Position: ${location.x}%, ${location.y}%</p>
+                        </div>
+                        <div class="space-x-2">
+                            <button onclick="editLocation(${location.id})" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                                Edit
+                            </button>
+                            <button onclick="deleteLocation(${location.id})" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        function showAddLocationForm() {
+            const name = prompt('Enter office location name:');
+            if (!name || name.trim() === '') return;
+            
+            const x = prompt('Enter X position (0-100):', '50');
+            if (x === null) return;
+            
+            const y = prompt('Enter Y position (0-100):', '50');
+            if (y === null) return;
+            
+            const newId = officeLocations.length > 0 ? Math.max(...officeLocations.map(l => l.id)) + 1 : 1;
+            const newLocation = {
+                id: newId,
+                name: name.trim(),
+                x: Math.max(0, Math.min(100, parseInt(x) || 50)),
+                y: Math.max(0, Math.min(100, parseInt(y) || 50))
+            };
+            
+            officeLocations.push(newLocation);
+            console.log('Added location:', newLocation);
+            console.log('All locations:', officeLocations);
+            
+            loadLocationManagement();
+            loadOfficeMap();
+            alert('Location added successfully!');
+        }
+
+        function editLocation(locationId) {
+            console.log('Editing location ID:', locationId);
+            const location = officeLocations.find(l => l.id === locationId);
+            console.log('Found location:', location);
+            
+            if (!location) {
+                alert('Location not found!');
+                return;
+            }
+            
+            const name = prompt('Enter office location name:', location.name);
+            if (!name || name.trim() === '') return;
+            
+            const x = prompt('Enter X position (0-100):', location.x.toString());
+            if (x === null) return;
+            
+            const y = prompt('Enter Y position (0-100):', location.y.toString());
+            if (y === null) return;
+            
+            location.name = name.trim();
+            location.x = Math.max(0, Math.min(100, parseInt(x) || location.x));
+            location.y = Math.max(0, Math.min(100, parseInt(y) || location.y));
+            
+            console.log('Updated location:', location);
+            
+            loadLocationManagement();
+            loadOfficeMap();
+            alert('Location updated successfully!');
+        }
+
+        function deleteLocation(locationId) {
+            console.log('Deleting location ID:', locationId);
+            
+            if (!confirm('Are you sure you want to delete this location?')) {
+                return;
+            }
+            
+            const index = officeLocations.findIndex(l => l.id === locationId);
+            console.log('Found index:', index);
+            
+            if (index === -1) {
+                alert('Location not found!');
+                return;
+            }
+            
+            const deletedLocation = officeLocations.splice(index, 1)[0];
+            console.log('Deleted location:', deletedLocation);
+            console.log('Remaining locations:', officeLocations);
+            
+            loadLocationManagement();
+            loadOfficeMap();
+            alert('Location deleted successfully!');
+        }
+
+        // Portal Management Functions
+        function showPortalManagement() {
+            if (!isAdminLoggedIn) {
+                alert('Please login as admin first.');
+                return;
+            }
+            
+            document.getElementById('portal-management-modal').classList.remove('hidden');
+            loadPortalSettings();
+        }
+
+        function closePortalManagement() {
+            document.getElementById('portal-management-modal').classList.add('hidden');
+        }
+
+        function loadPortalSettings() {
+            document.getElementById('portal-company-name-en').value = portalSettings.companyName.en;
+            document.getElementById('portal-company-name-hi').value = portalSettings.companyName.hi;
+            
+            // Show current logo
+            const logoPreview = document.getElementById('portal-logo-preview-img');
+            logoPreview.style.display = 'block';
+            
+            // Load map pins list
+            loadPortalMapPinsList();
+        }
+
+        function loadPortalMapPinsList() {
+            const container = document.getElementById('portal-map-pins-list');
+            container.innerHTML = '';
+            
+            mapPins.forEach(pin => {
+                const pinElement = document.createElement('div');
+                pinElement.className = 'bg-white p-4 rounded-lg border flex items-center justify-between';
+                pinElement.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <img src="${pin.image}" alt="${pin.countryName}" class="w-12 h-12 object-cover rounded border">
+                        <div>
+                            <h5 class="font-semibold text-gray-900">${pin.countryName}</h5>
+                            <p class="text-sm text-gray-600">Position: ${pin.x}, ${pin.y}</p>
+                        </div>
+                    </div>
+                    <div class="space-x-2">
+                        <button onclick="editMapPin(${pin.id})" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                            Edit
+                        </button>
+                        <button onclick="deleteMapPin(${pin.id})" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                            Delete
+                        </button>
+                    </div>
+                `;
+                container.appendChild(pinElement);
+            });
+        }
+
+        // Portal form handler
+        document.getElementById('portal-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            portalSettings.companyName.en = document.getElementById('portal-company-name-en').value;
+            portalSettings.companyName.hi = document.getElementById('portal-company-name-hi').value;
+            
+            const logoFile = document.getElementById('portal-logo-file').files[0];
+            if (logoFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Update logo in header
+                    const logoElement = document.querySelector('.w-12.h-12');
+                    logoElement.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-contain rounded-lg">`;
+                };
+                reader.readAsDataURL(logoFile);
+            }
+            
+            updateTranslations();
+            closePortalManagement();
+            alert('Portal settings updated successfully!');
+        });
+
+        // Logo file upload handler for clients
+        document.getElementById('client-logo-file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('client-logo').value = e.target.result;
+                    document.getElementById('logo-preview').classList.remove('hidden');
+                    document.getElementById('logo-preview-img').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Portal logo file upload handler
+        document.getElementById('portal-logo-file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('portal-logo-preview-img').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Statistics Management Functions
+        function loadStatistics() {
+            const container = document.getElementById('statistics-container');
+            container.innerHTML = '';
+            
+            statisticsData.forEach(stat => {
+                const statElement = document.createElement('div');
+                statElement.className = 'text-center';
+                statElement.innerHTML = `
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-br ${stat.color} rounded-full flex items-center justify-center text-white shadow-lg">
+                        <div>
+                            <div class="text-2xl font-bold">${stat.number}</div>
+                            <div class="text-xs">${stat.label}</div>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-sm font-medium text-gray-700">${stat.description}</p>
+                    ${isAdminLoggedIn ? `
+                        <div class="mt-2 space-x-1">
+                            <button onclick="editStatistic(${stat.id})" class="bg-blue-500 text-white px-2 py-1 rounded text-xs hover:bg-blue-600">
+                                Edit
+                            </button>
+                            <button onclick="deleteStatistic(${stat.id})" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600">
+                                Delete
+                            </button>
+                        </div>
+                    ` : ''}
+                `;
+                container.appendChild(statElement);
+            });
+        }
+
+        function showStatisticsManagement() {
+            if (!isAdminLoggedIn) {
+                alert('Please login as admin first.');
+                return;
+            }
+            
+            document.getElementById('statistics-management-modal').classList.remove('hidden');
+            loadStatisticsManagement();
+        }
+
+        function closeStatisticsManagement() {
+            document.getElementById('statistics-management-modal').classList.add('hidden');
+        }
+
+        function loadStatisticsManagement() {
+            const content = document.getElementById('statistics-management-content');
+            let html = '<div class="space-y-4">';
+            
+            statisticsData.forEach(stat => {
+                html += `
+                    <div class="bg-gray-50 p-4 rounded-lg flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 bg-gradient-to-br ${stat.color} rounded-full flex items-center justify-center text-white shadow-lg">
+                                <div class="text-center">
+                                    <div class="text-lg font-bold">${stat.number}</div>
+                                    <div class="text-xs">${stat.label}</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">${stat.description}</h4>
+                                <p class="text-gray-600 text-sm">${stat.number} ${stat.label}</p>
+                            </div>
+                        </div>
+                        <div class="space-x-2">
+                            <button onclick="editStatistic(${stat.id})" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                                Edit
+                            </button>
+                            <button onclick="deleteStatistic(${stat.id})" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        function showAddStatisticForm() {
+            document.getElementById('statistic-form-title').textContent = 'Add New Statistic';
+            document.getElementById('statistic-form').reset();
+            document.getElementById('statistic-id').value = '';
+            document.getElementById('statistic-form-modal').classList.remove('hidden');
+        }
+
+        function editStatistic(statId) {
+            const stat = statisticsData.find(s => s.id === statId);
+            if (stat) {
+                document.getElementById('statistic-form-title').textContent = 'Edit Statistic';
+                document.getElementById('statistic-id').value = stat.id;
+                document.getElementById('statistic-number').value = stat.number;
+                document.getElementById('statistic-label').value = stat.label;
+                document.getElementById('statistic-description').value = stat.description;
+                document.getElementById('statistic-color').value = stat.color;
+                document.getElementById('statistic-form-modal').classList.remove('hidden');
+            }
+        }
+
+        function deleteStatistic(statId) {
+            if (confirm('Are you sure you want to delete this statistic?')) {
+                const index = statisticsData.findIndex(s => s.id === statId);
+                if (index !== -1) {
+                    statisticsData.splice(index, 1);
+                    loadStatisticsManagement();
+                    loadStatistics();
+                    alert('Statistic deleted successfully!');
+                }
+            }
+        }
+
+        function closeStatisticForm() {
+            document.getElementById('statistic-form-modal').classList.add('hidden');
+        }
+
+        // Statistic form handler
+        document.getElementById('statistic-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const statId = document.getElementById('statistic-id').value;
+            const number = document.getElementById('statistic-number').value;
+            const label = document.getElementById('statistic-label').value;
+            const description = document.getElementById('statistic-description').value;
+            const color = document.getElementById('statistic-color').value;
+            
+            if (statId) {
+                // Edit existing statistic
+                const stat = statisticsData.find(s => s.id === parseInt(statId));
+                if (stat) {
+                    stat.number = number;
+                    stat.label = label;
+                    stat.description = description;
+                    stat.color = color;
+                }
+            } else {
+                // Add new statistic
+                const newId = statisticsData.length > 0 ? Math.max(...statisticsData.map(s => s.id)) + 1 : 1;
+                statisticsData.push({
+                    id: newId,
+                    number,
+                    label,
+                    description,
+                    color
+                });
+            }
+            
+            closeStatisticForm();
+            loadStatisticsManagement();
+            loadStatistics();
+            alert(statId ? 'Statistic updated successfully!' : 'Statistic added successfully!');
+        });
+
+        // Location Address Management
+        let locationAddresses = [
+            {
+                id: 1,
+                name: 'India Office',
+                address: '123 Business District, Mumbai, Maharashtra 400001',
+                phone: '+91 98765 43210',
+                email: 'india@gillsmart.com',
+                hours: 'Mon-Sat 9:00 AM - 6:00 PM',
+                color: 'from-orange-500 to-red-600'
+            },
+            {
+                id: 2,
+                name: 'UAE Office',
+                address: 'Office 456, Business Bay, Dubai, UAE',
+                phone: '+971 50 123 4567',
+                email: 'uae@gillsmart.com',
+                hours: 'Sun-Thu 9:00 AM - 6:00 PM',
+                color: 'from-green-500 to-teal-600'
+            }
+        ];
+
+        function showLocationAddressManagement() {
+            if (!isAdminLoggedIn) {
+                alert('Please login as admin first.');
+                return;
+            }
+            
+            document.getElementById('location-address-modal').classList.remove('hidden');
+            loadLocationAddressManagement();
+        }
+
+        function closeLocationAddressManagement() {
+            document.getElementById('location-address-modal').classList.add('hidden');
+        }
+
+        function loadLocationAddressManagement() {
+            const content = document.getElementById('location-address-content');
+            let html = '<div class="space-y-4">';
+            
+            locationAddresses.forEach(location => {
+                html += `
+                    <div class="bg-gradient-to-r ${location.color} text-white p-6 rounded-lg">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-4">
+                                    <svg class="w-8 h-8 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                    </svg>
+                                    <h3 class="text-xl font-bold">${location.name}</h3>
+                                </div>
+                                <div class="space-y-2">
+                                    <p><strong>Address:</strong> ${location.address}</p>
+                                    <p><strong>Phone:</strong> ${location.phone}</p>
+                                    <p><strong>Email:</strong> ${location.email}</p>
+                                    <p><strong>Hours:</strong> ${location.hours}</p>
+                                </div>
+                            </div>
+                            <div class="ml-4 space-y-2">
+                                <button onclick="editLocationAddress(${location.id})" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded text-sm transition-colors">
+                                    Edit
+                                </button>
+                                <button onclick="deleteLocationAddress(${location.id})" class="bg-red-500/50 hover:bg-red-500/70 text-white px-3 py-1 rounded text-sm transition-colors block">
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        function showAddLocationAddressForm() {
+            document.getElementById('location-address-form-title').textContent = 'Add New Location';
+            document.getElementById('location-address-form').reset();
+            document.getElementById('location-address-id').value = '';
+            document.getElementById('location-address-form-modal').classList.remove('hidden');
+        }
+
+        function editLocationAddress(locationId) {
+            const location = locationAddresses.find(l => l.id === locationId);
+            if (location) {
+                document.getElementById('location-address-form-title').textContent = 'Edit Location';
+                document.getElementById('location-address-id').value = location.id;
+                document.getElementById('location-address-name').value = location.name;
+                document.getElementById('location-address-address').value = location.address;
+                document.getElementById('location-address-phone').value = location.phone;
+                document.getElementById('location-address-email').value = location.email;
+                document.getElementById('location-address-hours').value = location.hours;
+                document.getElementById('location-address-color').value = location.color;
+                document.getElementById('location-address-form-modal').classList.remove('hidden');
+            }
+        }
+
+        function deleteLocationAddress(locationId) {
+            if (confirm('Are you sure you want to delete this location?')) {
+                const index = locationAddresses.findIndex(l => l.id === locationId);
+                if (index !== -1) {
+                    locationAddresses.splice(index, 1);
+                    loadLocationAddressManagement();
+                    loadAllLocationsDisplay(); // Refresh the public display
+                    alert('Location deleted successfully!');
+                }
+            }
+        }
+
+        function closeLocationAddressForm() {
+            document.getElementById('location-address-form-modal').classList.add('hidden');
+        }
+
+        // Map Pin Functions
+        function loadMapPins() {
+            const pinsContainer = document.getElementById('map-pins');
+            if (!pinsContainer) return;
+            
+            pinsContainer.innerHTML = '';
+            
+            mapPins.forEach(pin => {
+                const pinGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                pinGroup.setAttribute('transform', `translate(${pin.x}, ${pin.y})`);
+                pinGroup.innerHTML = `
+                    <!-- Pin marker with Google Maps style -->
+                    <circle cx="0" cy="0" r="12" fill="#DC2626" opacity="0.2" filter="url(#pinGlow)">
+                        <animate attributeName="r" values="12;18;12" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="0" cy="0" r="6" fill="#DC2626" filter="url(#pinGlow)"/>
+                    <circle cx="0" cy="0" r="3" fill="#FFFFFF"/>
+                    <path d="M0,-18 L-6,-3 L6,-3 Z" fill="#DC2626" filter="url(#pinGlow)"/>
+                    
+                    <!-- Country info box with Google Maps styling -->
+                    <g class="country-info" opacity="0" transform="translate(20, -15)">
+                        <rect x="0" y="0" width="140" height="80" fill="white" stroke="#E5E7EB" stroke-width="1" rx="8" filter="url(#pinGlow)"/>
+                        <rect x="0" y="0" width="140" height="25" fill="#F3F4F6" rx="8"/>
+                        <rect x="0" y="25" width="140" height="55" fill="white" rx="0 0 8 8"/>
+                        
+                        <image x="8" y="30" width="35" height="35" href="${pin.image}" rx="4"/>
+                        <text x="50" y="45" font-family="Arial" font-size="13" font-weight="bold" fill="#1F2937">${pin.countryName}</text>
+                        <text x="50" y="58" font-family="Arial" font-size="11" fill="#6B7280">Our Office Location</text>
+                        <text x="8" y="18" font-family="Arial" font-size="11" font-weight="600" fill="#4B5563">Office Details</text>
+                        
+                        ${isAdminLoggedIn ? `
+                            <rect x="8" y="68" width="30" height="8" fill="#3B82F6" rx="2" style="cursor: pointer;" onclick="editMapPin(${pin.id})"/>
+                            <text x="12" y="74" font-family="Arial" font-size="8" fill="white" style="cursor: pointer;" onclick="editMapPin(${pin.id})">Edit</text>
+                            <rect x="45" y="68" width="35" height="8" fill="#DC2626" rx="2" style="cursor: pointer;" onclick="deleteMapPin(${pin.id})"/>
+                            <text x="49" y="74" font-family="Arial" font-size="8" fill="white" style="cursor: pointer;" onclick="deleteMapPin(${pin.id})">Delete</text>
+                        ` : ''}
+                    </g>
+                `;
+                
+                // Add hover effects
+                pinGroup.addEventListener('mouseenter', function() {
+                    this.querySelector('.country-info').setAttribute('opacity', '1');
+                });
+                
+                pinGroup.addEventListener('mouseleave', function() {
+                    this.querySelector('.country-info').setAttribute('opacity', '0');
+                });
+                
+                pinsContainer.appendChild(pinGroup);
+            });
+        }
+
+        function showAddMapPinForm() {
+            document.getElementById('map-pin-form-title').textContent = 'Add Map Pin';
+            document.getElementById('map-pin-form').reset();
+            document.getElementById('map-pin-id').value = '';
+            document.getElementById('map-pin-image-preview').classList.add('hidden');
+            document.getElementById('map-pin-form-modal').classList.remove('hidden');
+        }
+
+        function editMapPin(pinId) {
+            const pin = mapPins.find(p => p.id === pinId);
+            if (pin) {
+                document.getElementById('map-pin-form-title').textContent = 'Edit Map Pin';
+                document.getElementById('map-pin-id').value = pin.id;
+                document.getElementById('map-pin-country').value = pin.countryName;
+                document.getElementById('map-pin-x').value = pin.x;
+                document.getElementById('map-pin-y').value = pin.y;
+                document.getElementById('map-pin-image').value = pin.image;
+                
+                if (pin.image) {
+                    document.getElementById('map-pin-image-preview').classList.remove('hidden');
+                    document.getElementById('map-pin-image-preview-img').src = pin.image;
+                }
+                
+                document.getElementById('map-pin-form-modal').classList.remove('hidden');
+            }
+        }
+
+        function deleteMapPin(pinId) {
+            if (confirm('Are you sure you want to delete this map pin?')) {
+                const index = mapPins.findIndex(p => p.id === pinId);
+                if (index !== -1) {
+                    mapPins.splice(index, 1);
+                    loadMapPins();
+                    loadPortalMapPinsList(); // Refresh portal list if open
+                    alert('Map pin deleted successfully!');
+                }
+            }
+        }
+
+        function closeMapPinForm() {
+            document.getElementById('map-pin-form-modal').classList.add('hidden');
+        }
+
+        // Map pin image upload handler
+        document.getElementById('map-pin-image-file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('map-pin-image').value = e.target.result;
+                    document.getElementById('map-pin-image-preview').classList.remove('hidden');
+                    document.getElementById('map-pin-image-preview-img').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Map pin form handler
+        document.getElementById('map-pin-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const pinId = document.getElementById('map-pin-id').value;
+            const countryName = document.getElementById('map-pin-country').value;
+            const x = parseInt(document.getElementById('map-pin-x').value);
+            const y = parseInt(document.getElementById('map-pin-y').value);
+            const image = document.getElementById('map-pin-image').value || 'https://via.placeholder.com/100x100/6B7280/FFFFFF?text=' + countryName.charAt(0);
+            
+            if (pinId) {
+                // Edit existing pin
+                const pin = mapPins.find(p => p.id === parseInt(pinId));
+                if (pin) {
+                    pin.countryName = countryName;
+                    pin.x = x;
+                    pin.y = y;
+                    pin.image = image;
+                }
+            } else {
+                // Add new pin
+                const newId = mapPins.length > 0 ? Math.max(...mapPins.map(p => p.id)) + 1 : 1;
+                mapPins.push({
+                    id: newId,
+                    x,
+                    y,
+                    countryName,
+                    image
+                });
+            }
+            
+            closeMapPinForm();
+            loadMapPins();
+            loadPortalMapPinsList(); // Refresh portal list if open
+            alert(pinId ? 'Map pin updated successfully!' : 'Map pin added successfully!');
+        });
+
+        // Load All Locations Display
+        function loadAllLocationsDisplay() {
+            const container = document.getElementById('all-locations-display');
+            container.innerHTML = '';
+            
+            locationAddresses.forEach(location => {
+                const locationCard = document.createElement('div');
+                locationCard.className = `bg-gradient-to-r ${location.color} text-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow`;
+                locationCard.innerHTML = `
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <h4 class="text-xl font-bold">${location.name}</h4>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-start">
+                            <svg class="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>${location.address}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>${location.phone}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002 2V8.118z"></path>
+                            </svg>
+                            <span>${location.email}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>${location.hours}</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/20">
+                        <div class="flex space-x-2">
+                            <button onclick="contactLocationPhone('${location.phone}')" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded text-sm transition-colors flex items-center">
+                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                </svg>
+                                Call
+                            </button>
+                            <button onclick="contactLocationEmail('${location.email}', '${location.name}')" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded text-sm transition-colors flex items-center">
+                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002 2V8.118z"></path>
+                                </svg>
+                                Email
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(locationCard);
+            });
+        }
+
+        // Contact location functions
+        function contactLocationPhone(phone) {
+            if (confirm(`Call ${phone}?`)) {
+                window.open(`tel:${phone}`);
+            }
+        }
+
+        function contactLocationEmail(email, locationName) {
+            const subject = encodeURIComponent(`Inquiry about ${locationName} office`);
+            const body = encodeURIComponent(`Hello,\n\nI would like to get more information about your ${locationName} office.\n\nThank you.`);
+            window.open(`mailto:${email}?subject=${subject}&body=${body}`);
+        }
+
+        // Location address form handler
+        document.getElementById('location-address-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const locationId = document.getElementById('location-address-id').value;
+            const name = document.getElementById('location-address-name').value;
+            const address = document.getElementById('location-address-address').value;
+            const phone = document.getElementById('location-address-phone').value;
+            const email = document.getElementById('location-address-email').value;
+            const hours = document.getElementById('location-address-hours').value;
+            const color = document.getElementById('location-address-color').value;
+            
+            if (locationId) {
+                // Edit existing location
+                const location = locationAddresses.find(l => l.id === parseInt(locationId));
+                if (location) {
+                    location.name = name;
+                    location.address = address;
+                    location.phone = phone;
+                    location.email = email;
+                    location.hours = hours;
+                    location.color = color;
+                }
+            } else {
+                // Add new location
+                const newId = locationAddresses.length > 0 ? Math.max(...locationAddresses.map(l => l.id)) + 1 : 1;
+                locationAddresses.push({
+                    id: newId,
+                    name,
+                    address,
+                    phone,
+                    email,
+                    hours,
+                    color
+                });
+            }
+            
+            closeLocationAddressForm();
+            loadLocationAddressManagement();
+            loadAllLocationsDisplay(); // Refresh the public display
+            alert(locationId ? 'Location updated successfully!' : 'Location added successfully!');
+        });
+
+        // Contact Management Functions
+        function showContactManagement() {
+            if (!isAdminLoggedIn) {
+                alert('Please login as admin first.');
+                return;
+            }
+            
+            document.getElementById('contact-management-modal').classList.remove('hidden');
+            loadContactSettings();
+        }
+
+        function closeContactManagement() {
+            document.getElementById('contact-management-modal').classList.add('hidden');
+        }
+
+        function loadContactSettings() {
+            document.getElementById('contact-email').value = contactInfo.email;
+            document.getElementById('contact-whatsapp').value = contactInfo.whatsapp;
+            document.getElementById('contact-phone').value = contactInfo.phone;
+            document.getElementById('contact-website').value = contactInfo.website;
+            document.getElementById('contact-youtube').value = contactInfo.youtube;
+            document.getElementById('contact-facebook').value = contactInfo.facebook;
+            document.getElementById('contact-linkedin').value = contactInfo.linkedin;
+            document.getElementById('contact-instagram').value = contactInfo.instagram;
+        }
+
+        function updateSocialMediaLinks() {
+            const socialLinks = document.querySelectorAll('.social-icons a');
+            if (socialLinks.length >= 6) {
+                socialLinks[0].href = contactInfo.website;
+                socialLinks[1].href = `https://wa.me/${contactInfo.whatsapp.replace(/[^0-9]/g, '')}`;
+                socialLinks[2].href = contactInfo.youtube;
+                socialLinks[3].href = contactInfo.facebook;
+                socialLinks[4].href = contactInfo.linkedin;
+                socialLinks[5].href = contactInfo.instagram;
+            }
+        }
+
+        // Contact form handler
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            contactInfo.email = document.getElementById('contact-email').value;
+            contactInfo.whatsapp = document.getElementById('contact-whatsapp').value;
+            contactInfo.phone = document.getElementById('contact-phone').value;
+            contactInfo.website = document.getElementById('contact-website').value;
+            contactInfo.youtube = document.getElementById('contact-youtube').value;
+            contactInfo.facebook = document.getElementById('contact-facebook').value;
+            contactInfo.linkedin = document.getElementById('contact-linkedin').value;
+            contactInfo.instagram = document.getElementById('contact-instagram').value;
+            
+            updateSocialMediaLinks();
+            closeContactManagement();
+            alert('Contact information updated successfully!');
+        });
+
+        // Map Click Handler for Adding Markers
+        function handleMapClick(event) {
+            if (!isAdminLoggedIn) return;
+            
+            const rect = event.target.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width) * 100;
+            const y = ((event.clientY - rect.top) / rect.height) * 100;
+            
+            const locationName = prompt('Enter location name for this marker:');
+            if (locationName) {
+                const newMarker = {
+                    id: mapMarkers.length + 1,
+                    x: x,
+                    y: y,
+                    name: locationName,
+                    description: 'Office Location'
+                };
+                
+                mapMarkers.push(newMarker);
+                loadMapMarkers();
+                alert('Marker added successfully! Click on it to edit or delete.');
+            }
+        }
+
+        // Load Map Markers
+        function loadMapMarkers() {
+            const markersContainer = document.getElementById('map-markers');
+            markersContainer.innerHTML = '';
+            
+            mapMarkers.forEach(marker => {
+                const markerElement = document.createElement('div');
+                markerElement.className = 'absolute bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold cursor-pointer hover:bg-red-700 transition-colors pointer-events-auto';
+                markerElement.style.left = `${marker.x}%`;
+                markerElement.style.top = `${marker.y}%`;
+                markerElement.style.transform = 'translate(-50%, -50%)';
+                markerElement.innerHTML = '📍';
+                markerElement.title = marker.name;
+                
+                if (isAdminLoggedIn) {
+                    markerElement.onclick = () => editMapMarker(marker.id);
+                }
+                
+                // Add tooltip
+                const tooltip = document.createElement('div');
+                tooltip.className = 'absolute bg-black text-white px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 pointer-events-none transition-opacity duration-200';
+                tooltip.style.bottom = '100%';
+                tooltip.style.left = '50%';
+                tooltip.style.transform = 'translateX(-50%)';
+                tooltip.style.marginBottom = '5px';
+                tooltip.textContent = marker.name;
+                
+                markerElement.appendChild(tooltip);
+                
+                markerElement.addEventListener('mouseenter', () => {
+                    tooltip.classList.remove('opacity-0');
+                    tooltip.classList.add('opacity-100');
+                });
+                
+                markerElement.addEventListener('mouseleave', () => {
+                    tooltip.classList.remove('opacity-100');
+                    tooltip.classList.add('opacity-0');
+                });
+                
+                markersContainer.appendChild(markerElement);
+            });
+        }
+
+        // Edit Map Marker
+        function editMapMarker(markerId) {
+            const marker = mapMarkers.find(m => m.id === markerId);
+            if (!marker) return;
+            
+            const action = confirm(`Marker: ${marker.name}\n\nClick OK to edit, Cancel to delete`);
+            
+            if (action) {
+                // Edit marker
+                const newName = prompt('Enter new name for this marker:', marker.name);
+                if (newName) {
+                    marker.name = newName;
+                    loadMapMarkers();
+                    alert('Marker updated successfully!');
+                }
+            } else {
+                // Delete marker
+                if (confirm(`Are you sure you want to delete the marker "${marker.name}"?`)) {
+                    mapMarkers = mapMarkers.filter(m => m.id !== markerId);
+                    loadMapMarkers();
+                    alert('Marker deleted successfully!');
+                }
+            }
+        }
+
+        // Remove admin restriction from location address management
+        function showLocationAddressManagement() {
+            document.getElementById('location-address-modal').classList.remove('hidden');
+            loadLocationAddressManagement();
+        }
+
+        // Share job as image function
+        function shareJobAsImage(jobId) {
+            // Find the job
+            let job = null;
+            let company = null;
+            
+            Object.keys(jobData).forEach(type => {
+                Object.keys(jobData[type]).forEach(comp => {
+                    const foundJob = jobData[type][comp].find(j => j.id === jobId);
+                    if (foundJob) {
+                        job = foundJob;
+                        company = comp;
+                    }
+                });
+            });
+            
+            if (!job) return;
+            
+            // Create canvas for image generation
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 800;
+            canvas.height = 600;
+            
+            // Background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Header background
+            ctx.fillStyle = '#3B82F6';
+            ctx.fillRect(0, 0, canvas.width, 80);
+            
+            // Company name
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 24px Arial';
+            ctx.fillText(portalSettings.companyName[currentLanguage], 20, 35);
+            ctx.font = '16px Arial';
+            ctx.fillText(portalSettings.companySubtitle[currentLanguage], 20, 60);
+            
+            // Job details
+            ctx.fillStyle = '#1F2937';
+            ctx.font = 'bold 28px Arial';
+            const designation = typeof job.designation === 'object' ? job.designation[currentLanguage] : job.designation;
+            ctx.fillText(designation, 20, 140);
+            
+            ctx.font = '20px Arial';
+            ctx.fillStyle = '#4B5563';
+            const companyInfo = clientCompanies[company];
+            const companyName = companyInfo ? (typeof companyInfo.name === 'object' ? companyInfo.name[currentLanguage] : companyInfo.name) : company;
+            ctx.fillText(companyName, 20, 170);
+            
+            // Job details
+            ctx.font = '16px Arial';
+            ctx.fillStyle = '#374151';
+            const experience = typeof job.experience === 'object' ? job.experience[currentLanguage] : job.experience;
+            const age = typeof job.age === 'object' ? job.age[currentLanguage] : job.age;
+            const interviewMode = typeof job.interviewMode === 'object' ? job.interviewMode[currentLanguage] : job.interviewMode;
+            
+            ctx.fillText(`Experience: ${experience}`, 20, 220);
+            ctx.fillText(`Age Range: ${age}`, 20, 250);
+            ctx.fillText(`Interview: ${interviewMode}`, 20, 280);
+            ctx.fillText(`Salary: ${formatSalaryRange(job.salary)} (${currentCurrency})`, 20, 310);
+            ctx.fillText(`Service Charges: ${formatCurrency(job.serviceCharges)} (${currentCurrency})`, 20, 340);
+            
+            // Description
+            ctx.font = '14px Arial';
+            const description = typeof job.description === 'object' ? job.description[currentLanguage] : job.description;
+            const words = description.split(' ');
+            let line = '';
+            let y = 380;
+            
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                const testWidth = metrics.width;
+                if (testWidth > 750 && n > 0) {
+                    ctx.fillText(line, 20, y);
+                    line = words[n] + ' ';
+                    y += 20;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, 20, y);
+            
+            // Contact info
+            ctx.font = 'bold 16px Arial';
+            ctx.fillStyle = '#059669';
+            ctx.fillText('Contact us:', 20, y + 50);
+            ctx.font = '14px Arial';
+            ctx.fillText(`Email: ${contactInfo.email}`, 20, y + 75);
+            ctx.fillText(`WhatsApp: ${contactInfo.whatsapp}`, 20, y + 95);
+            
+            // Convert to blob and download
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${designation.replace(/\s+/g, '_')}_${companyName.replace(/\s+/g, '_')}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'978de131446e0c56',t:'MTc1NjgyNTI1NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
